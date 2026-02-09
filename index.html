@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Maria Jose ❤️</title>
+    <style>
+        :root {
+            --fondo: #f9a8d4;
+            --texto-principal: #9d174d;
+            --resplandor: rgba(255, 255, 255, 0.9);
+            --oro: #fbbf24;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(circle at center, #fce7f3 0%, #f9a8d4 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            cursor: crosshair;
+            position: relative;
+        }
+
+        /* Resplandor central de la imagen */
+        .glow-center {
+            position: absolute;
+            width: 80vw;
+            height: 80vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle at center, var(--resplandor) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            filter: blur(20px);
+        }
+
+        .contenedor-texto {
+            text-align: center;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .mensaje {
+            color: var(--texto-principal);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            animation: suave 3s ease-in-out infinite;
+        }
+
+        .nombre {
+            color: #be185d;
+            font-size: clamp(2.2rem, 6vw, 4.5rem);
+            font-style: italic;
+            margin-top: 5px;
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Jardín denso */
+        #jardin {
+            position: absolute;
+            bottom: -10px;
+            width: 100%;
+            height: 45vh;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .flor {
+            position: absolute;
+            bottom: 0;
+            transform-origin: bottom center;
+            animation: aparecerFlor 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+                       balanceo 4s ease-in-out infinite alternate;
+        }
+
+        /* Partículas de brillo (Sparkles) */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px var(--oro);
+            pointer-events: none;
+            z-index: 150;
+            animation: fly 0.8s ease-out forwards;
+        }
+
+        /* Corazones tipo Globo */
+        .corazon-globo {
+            position: absolute;
+            pointer-events: none;
+            z-index: 140;
+            font-size: 2rem;
+            animation: subirGlobo 3s ease-out forwards;
+        }
+
+        @keyframes aparecerFlor {
+            0% { transform: translateY(150px) scale(0); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes balanceo {
+            from { transform: rotate(-6deg); }
+            to { transform: rotate(6deg); }
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        @keyframes subirGlobo {
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+            100% { transform: translateY(-100vh) scale(1.5) rotate(var(--rot)); opacity: 0; }
+        }
+
+        @keyframes suave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-center"></div>
+
+    <div class="contenedor-texto">
+        <h1 class="mensaje">¡Feliz día, mi amor!</h1>
+        <span class="nombre">Maria Jose ❤️</span>
+    </div>
+
+    <div id="jardin"></div>
+
+    <script>
+        const jardin = document.getElementById('jardin');
+        const emojisFlores = ['🌸', '🌹', '🌻', '🌺', '🌷', '🌼', '💐', '💮', '🌹', '🌸'];
+
+        function plantarFlor() {
+            const flor = document.createElement('div');
+            flor.className = 'flor';
+            flor.innerHTML = emojisFlores[Math.floor(Math.random() * emojisFlores.length)];
+            
+            const x = Math.random() * 110 - 5; 
+            const esMovil = window.innerWidth < 768;
+            const size = esMovil ? (Math.random() * 2 + 3) : (Math.random() * 3 + 6);
+            
+            flor.style.left = x + '%';
+            flor.style.fontSize = size + 'rem';
+            flor.style.animationDelay = `0s, ${Math.random() * 4}s`;
+            flor.style.zIndex = Math.floor(size * 10);
+            
+            jardin.appendChild(flor);
+
+            // Limitar cantidad para rendimiento
+            if (jardin.childElementCount > (esMovil ? 20 : 40)) {
+                jardin.removeChild(jardin.firstChild);
+            }
+        }
+
+        // Efectos al hacer clic
+        document.addEventListener('mousedown', (e) => {
+            // 1. Crear Brillos (Explosión)
+            for(let i = 0; i < 15; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                const size = Math.random() * 6 + 4 + 'px';
+                s.style.width = size; s.style.height = size;
+                s.style.left = e.clientX + 'px';
+                s.style.top = e.clientY + 'px';
+                
+                s.style.setProperty('--x', (Math.random() - 0.5) * 300 + 'px');
+                s.style.setProperty('--y', (Math.random() - 0.5) * 300 + 'px');
+                
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 800);
+            }
+
+            // 2. Crear Corazones (Globos)
+            for(let i = 0; i < 3; i++) {
+                const c = document.createElement('div');
+                c.className = 'corazon-globo';
+                c.innerHTML = '❤️';
+                c.style.left = (e.clientX + (Math.random() - 0.5) * 50) + 'px';
+                c.style.top = e.clientY + 'px';
+                c.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
+                
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        });
+
+        // Iniciar jardín
+        for(let i = 0; i < 30; i++) {
+            setTimeout(plantarFlor, i * 100);
+        }
+        setInterval(plantarFlor, 1500);
+    </script>
+</body>
+</html>
